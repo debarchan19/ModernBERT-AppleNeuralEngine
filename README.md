@@ -2,11 +2,11 @@
 
 ModernBERT model optimized for Apple Neural Engine.
 
-> 🏎️ 3.0 TFLOP/s (1024 token input; base model)
+> 3.0 TFLOP/s (1024 token input; base model)
 >
-> 🔋 2.1 W of power (1024 token input; base model)
+> 2.1 W of power (1024 token input; base model)
 >
-> 🤏 1 file for the model definition (a la nanoGPT)
+> Single-file model definition (a la nanoGPT)
 
 # Install
 ```shell
@@ -17,11 +17,17 @@ $ pip install -r requirements.txt
 
 # Convert to CoreML
 ```shell
-$ python convert.py
+$ python convert.py                    # logits head
+$ python convert.py --embeddings       # hidden states only
 $ python predict.py $path_to_model.mlpackage "The sky is [MASK]."
 ```
 
-# Compare to 🤗
+# Configuration
+- Defaults (model path, max sequence length, deployment target, compute precision/units) live in `settings.py`.
+- Create a `.env` file next to `settings.py` if you prefer overriding configuration with environment variables.
+- The conversion scripts automatically apply the thread-related environment variables declared in `settings.py`.
+
+# Compare to Hugging Face
 Compare accuracy of models to HuggingFace's implementation.
 ```shell
 # Compare the PyTorch model in model.py
